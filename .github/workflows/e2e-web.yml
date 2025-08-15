@@ -1,0 +1,22 @@
+name: e2e-web
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'apps/web/**'
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.6.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @apps/web build
+      # TODO Week14: 安装并运行 Playwright 测试，上传失败截图/视频为 artifact
+      - run: echo "TODO: run Playwright tests"

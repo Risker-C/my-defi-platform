@@ -1,0 +1,30 @@
+{
+  "name": "my-defi-platform",
+  "private": true,
+  "packageManager": "pnpm@9.6.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @apps/web dev",
+    "dev:mobile": "pnpm --filter @apps/mobile start",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "e2e:web": "turbo run e2e --filter @apps/web",
+    "e2e:mobile": "turbo run e2e --filter @apps/mobile"
+  },
+  "devDependencies": {
+    "eslint": "^9.8.0",
+    "prettier": "^3.3.3",
+    "turbo": "^2.0.6",
+    "typescript": "^5.5.4"
+  },
+  "pnpm": {
+    "overrides": {}
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  }
+}
